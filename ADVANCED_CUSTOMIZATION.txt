@@ -1,0 +1,370 @@
+/**
+ * ============================================
+ * ADVANCED CUSTOMIZATION GUIDE
+ * For developers who want more control
+ * ============================================
+ */
+
+// ============================================
+// 1. MODIFY GAME PHYSICS & MOVEMENT
+// ============================================
+// File: js/gameEngine.js, Class: Player
+
+class Player {
+    constructor(x, y) {
+        this.speed = 5;           // ← Change this (5-10 recommended)
+        this.friction = 0.85;     // ← How quickly inertia kicks in
+    }
+}
+
+// EXAMPLE: Faster movement:
+// this.speed = 8;
+// this.friction = 0.90;
+
+
+// ============================================
+// 2. MODIFY HEART COLLECTION SETTINGS
+// ============================================
+// File: js/gameEngine.js, Class: Heart
+
+const heartData = [
+    { 
+        id: 0, 
+        title: '🌙 First Moment', 
+        message: 'Your message here',
+        difficulty: 'normal',  // ← 'normal', 'medium', 'hard'
+        hidden: false          // ← true for hard-to-find hearts
+    },
+];
+
+// DIFFICULTIES:
+// normal  = Easily visible, shows up clearly
+// medium  = Subtle glow, requires some searching
+// hard    = Very hidden, sparkle effect only
+
+
+// ============================================
+// 3. CHANGE COLLISION DISTANCE
+// ============================================
+// File: js/gameEngine.js, Method: isCollected()
+
+isCollected(player) {
+    return player.distanceTo(this.x, this.y) < 50;  // ← Change 50
+}
+
+// EXAMPLES:
+// < 30  = Harder, need to be very close
+// < 50  = Default, balanced
+// < 100 = Easier, longer reach
+
+
+// ============================================
+// 4. PARTICLE EFFECT CUSTOMIZATION
+// ============================================
+// File: js/particleSystem.js
+
+// Emit more particles when collecting:
+gameParticles.emitExplosion(heart.x, heart.y, 30, {  // ← 30 = count
+    color: '#ff6b9d',
+    maxLife: 1.5,              // ← Duration in seconds
+    speed: 8                   // ← Explosion force
+});
+
+// CUSTOMIZATION EXAMPLES:
+// More particles: 30 → 50
+// Longer animation: 1.5 → 3
+// Stronger explosion: 8 → 12
+
+
+// ============================================
+// 5. COLOR GRADIENTS & ENVIRONMENT
+// ============================================
+// File: js/gameEngine.js, Method: updateEnvironment()
+
+// Current colors (start → end as hearts collected):
+this.environmentColor = { r: 107, g: 96, b: 152 };    // Start: Purple
+this.targetColor = { r: 192, g: 108, b: 132 };       // End: Pink
+
+// RGB values to try:
+const colorSchemes = {
+    purpleToPink: [
+        { r: 107, g: 96, b: 152 },   // Start
+        { r: 192, g: 108, b: 132 }   // End
+    ],
+    blueToMagenta: [
+        { r: 58, g: 134, b: 255 },
+        { r: 245, g: 53, b: 106 }
+    ],
+    darkToCoral: [
+        { r: 45, g: 45, b: 68 },
+        { r: 255, g: 106, b: 107 }
+    ],
+    nightToGolden: [
+        { r: 30, g: 30, b: 60 },
+        { r: 255, g: 215, b: 0 }
+    ]
+};
+
+
+// ============================================
+// 6. ADJUST MUSIC VOLUME LEVELS
+// ============================================
+// File: js/audioManager.js
+
+class AudioManager {
+    constructor() {
+        this.musicVolume = 0.7;    // ← Default 70%
+        this.sfxVolume = 1;        // ← Default 100%
+    }
+}
+
+// CUSTOMIZATION:
+// this.musicVolume = 0.5;  // Quieter music
+// this.sfxVolume = 0.7;    // Quieter effects
+
+
+// ============================================
+// 7. SCREEN TIMING ADJUSTMENTS
+// ============================================
+// File: js/main.js
+
+// Intro screen duration:
+setTimeout(() => {
+    loadingScreen.classList.add('hidden');
+    this.showIntroScreen();
+}, 2500);  // ← 2500ms = 2.5 seconds
+
+// Heart message display duration:
+setTimeout(() => {
+    messageEl.classList.add('hidden');
+}, 3000);  // ← 3000ms = 3 seconds
+
+
+// ============================================
+// 8. MIDWAY SURPRISE TRIGGERING
+// ============================================
+// File: js/gameEngine.js, Method: checkHeartCollisions()
+
+if (this.collectedHearts === 5 && !this.midwayTriggered) {  // ← Triggers at 5/9
+    this.triggerMidwaySuprise();
+}
+
+// CHANGE TRIGGER POINT:
+// === 5  = At half (default)
+// === 3  = Early surprise
+// === 7  = Late surprise
+
+
+// ============================================
+// 9. ADD BACKGROUND ANIMATIONS
+// ============================================
+// File: js/gameEngine.js, Method: drawBackgroundElements()
+
+// Currently draws subtle stars. Enhance with:
+drawBackgroundElements() {
+    // Add floating shapes:
+    this.ctx.globalAlpha = 0.05;
+    
+    for (let i = 0; i < 100; i++) {  // ← More shapes = more detail
+        const x = (i * 150 + Date.now() * 0.01) % window.innerWidth;
+        const y = (i * 100) * window.innerHeight / 50;
+        
+        // Draw different shapes:
+        // Circles:
+        this.ctx.beginPath();
+        this.ctx.arc(x, y, 1, 0, Math.PI * 2);
+        this.ctx.fill();
+        
+        // Or triangles:
+        // this.ctx.fillRect(x, y, 2, 2);
+    }
+    this.ctx.globalAlpha = 1;
+}
+
+
+// ============================================
+// 10. CUSTOMIZE LOADING ANIMATION
+// ============================================
+// File: css/styles.css, lines 117-135
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* MODIFY SPEED:
+   0.5s = Super fast
+   2s   = Default (current)
+   4s   = Slow and steady
+*/
+
+animation: loading 2s infinite;  // ← Change the 2s
+
+
+// ============================================
+// 11. INTRO PARTICLES CUSTOMIZATION
+// ============================================
+// File: js/main.js, Method: emitIntroParticles()
+
+const interval = setInterval(() => {
+    const x = Math.random() * window.innerWidth;
+    const y = window.innerHeight;
+    introParticles.emit(x, y, 5, {      // ← 5 = particles per emission
+        color: '#ff6b9d',
+        maxLife: 3,                     // ← Duration
+        speed: 2,                       // ← Speed
+        gravity: -0.05                  // ← Float effect
+    });
+}, 300);  // ← Emit every 300ms
+
+
+// ============================================
+// 12. FINAL SCREEN PARTICLE EFFECTS
+// ============================================
+// File: js/main.js, Method: emitFinalParticles()
+
+const interval = setInterval(() => {
+    finalParticles.emitStars(centerX, centerY, 10);  // ← 10 stars
+    finalParticles.emitExplosion(centerX, centerY, 15, {  // ← 15 particles
+        color: '#ffd700',
+        maxLife: 2,
+        speed: 4
+    });
+}, 500);  // ← Every 500ms
+
+
+// ============================================
+// 13. ADD KEYBOARD SHORTCUTS
+// ============================================
+// File: js/gameEngine.js, Method: setupInputs()
+
+window.addEventListener('keydown', (e) => {
+    // Existing movement keys handled
+    
+    // NEW: Add custom shortcuts
+    if (e.key === 'Escape') {
+        // Pause game? Reset? Custom action?
+        console.log('Escape pressed');
+    }
+    
+    if (e.key === ' ') {
+        // Space bar for something?
+    }
+});
+
+
+// ============================================
+// 14. RESPONSIVE BREAKPOINT ADJUSTMENTS
+// ============================================
+// File: css/styles.css, lines 850+
+
+/* Current breakpoint: 768px for tablets */
+@media (max-width: 768px) {
+    /* Add custom styles here */
+}
+
+/* Current breakpoint: 480px for phones */
+@media (max-width: 480px) {
+    /* Adjust further for phones */
+}
+
+// ADD YOUR OWN:
+@media (max-width: 1920px) {
+    /* Ultra-wide display optimization */
+}
+
+
+// ============================================
+// 15. PERFORMANCE OPTIMIZATION
+// ============================================
+
+// REDUCE PARTICLE COUNT (for slower devices):
+// In particleSystem.js:
+emitExplosion(x, y, count = 15, options = {})  // Was 30, now 15
+
+// REDUCE BACKGROUND STARS:
+// In gameEngine.js:
+for (let i = 0; i < 25; i++)  // Was 50, now 25
+
+// DISABLE AUTO-PARTICLE EMISSION:
+// In main.js, comment out particle intervals
+
+
+// ============================================
+// BONUS: ADD EASTER EGGS
+// ============================================
+
+// Add secret key combination detection:
+setupInputs() {
+    let keySequence = [];
+    
+    window.addEventListener('keydown', (e) => {
+        keySequence.push(e.key);
+        if (keySequence.length > 5) keySequence.shift();
+        
+        // Konami code: ↑↑↓↓←→←→
+        if (keySequence.join('') === 'ArrowUpArrowUpArrowDownArrowDown') {
+            this.triggerSecretAnimation();
+        }
+    });
+}
+
+
+// ============================================
+// HELPFUL REFERENCES
+// ============================================
+
+/*
+COLOR CONVERSIONS:
+Hex to RGB:
+- #ff6b9d = rgb(255, 107, 157)
+- #667eea = rgb(102, 126, 234)
+
+RGB to Hex:
+- rgb(255, 107, 157) = #ff6b9d
+
+TIMING UNITS:
+- 500 = 0.5 seconds
+- 1000 = 1 second
+- 2000 = 2 seconds
+
+ANIMATION EASING:
+- ease-in-out: Smooth, natural
+- ease-out: Slow start, fast end
+- ease-in: Fast start, slow end
+- linear: Constant speed
+
+BROWSER CONSOLE DEBUG:
+Open: F12 or Ctrl+Shift+I
+View errors and test code live
+Check: console.log() in your code
+*/
+
+
+// ============================================
+// CUSTOM MODIFICATIONS TEMPLATE
+// ============================================
+
+/*
+Want to add something custom? Follow this pattern:
+
+1. Edit the appropriate JS file
+2. Find the relevant method/class
+3. Add your code with comments
+4. Test in browser (F12 console)
+5. Debug and refine
+6. Document your changes
+
+Example:
+file: js/gameEngine.js
+method: animate()
+add: 
+    // Custom: Play particle effect on frame 100
+    if (this.frameCount === 100) {
+        gameParticles.emitExplosion(x, y, 50);
+    }
+*/

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Journey Through Dreams - For You</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-container">
+            <div class="loading-heart">♥</div>
+            <p class="loading-text">Loading your journey...</p>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Intro Screen - Cinematic Opening -->
+    <div id="introScreen" class="screen intro-screen hidden">
+        <canvas id="introParticles" class="particles-canvas"></canvas>
+        <div class="intro-content">
+            <div class="intro-text-wrapper">
+                <h1 class="intro-title intro-line-1">Some stories are written in the stars...</h1>
+                <h2 class="intro-subtitle intro-line-2">And our story, ma petite Dania, began in a way I never expected...</h2>
+            </div>
+            <button id="startBtn" class="start-button">
+                <span class="button-text">Start the Journey</span>
+                <span class="button-glow"></span>
+            </button>
+                <div class="intro-footer">
+                <p class="intro-date">A Journey For My Beloved Dania</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen - Dream World -->
+    <div id="gameScreen" class="screen game-screen hidden">
+        <canvas id="gameCanvas" class="game-canvas"></canvas>
+        
+        <!-- HUD Elements -->
+        <div class="hud">
+            <div class="hearts-counter">
+                <span class="hearts-label">Hearts Collected:</span>
+                <span id="heartsCount" class="hearts-number">0<span class="hearts-total">/9</span></span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <p>🎮 Use ARROW KEYS / WASD to move • Touch to explore</p>
+        </div>
+
+        <!-- Floating Tutorial -->
+        <div id="floatingTutorial" class="floating-tutorial">
+            <p>Find the magical hearts scattered in this magical world...</p>
+        </div>
+
+        <!-- Heart Collection Messages -->
+        <div id="heartMessage" class="heart-message hidden">
+            <div class="message-content">
+                <h3 id="heartTitle" class="message-title"></h3>
+                <p id="heartText" class="message-text"></p>
+            </div>
+        </div>
+
+        <!-- Midway Surprise -->
+        <div id="midwaySurprise" class="midway-surprise hidden">
+            <div class="surprise-content">
+                <h2 id="surpriseTitle" class="surprise-title">Do you remember?</h2>
+                <p id="surpriseText" class="surprise-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Screen - Victory -->
+    <div id="finalScreen" class="screen final-screen hidden">
+        <canvas id="finalParticles" class="particles-canvas"></canvas>
+        
+        <div class="final-content">
+            <div class="final-message-wrapper">
+                <h1 class="final-title">Happy Birthday, Dania</h1>
+                <div class="final-message">
+                    <p>Chaque souffle avec toi, ya zeyna te3i,<br>
+                    Est un songe de soie où mon âme s'oublie.<br>
+                    Tu es l'alchimie pure, le prisme de mes jours,<br>
+                    Changeant mes nuits d'ébène en un cycle d'amour.<br>
+                    Tu as peint mes silences de nuances vibrantes,<br>
+                    Faisant fleurir la joie sur mes terres errantes.</p>
+                    
+                    <p>Je ne célèbre pas qu'une date ou une aurore,<br>
+                    Mais ce choix quotidien que ton cœur réitère encore.<br>
+                    Merci d'être ce phare, ma petite Dania,<br>
+                    La plus douce promesse que le destin m'offra.<br>
+                    Ton sourire est un vol de papillons en moi,<br>
+                    Un battement d'ailes pur qui dicte sa loi.</p>
+                    
+                    <p>Ton rire est un accord, une harpe en mon âme,<br>
+                    Qui apaise les tourments et ravive la flamme.<br>
+                    Ya la3ziza, mon or, mon trésor le plus précieux,<br>
+                    Ton amour est l'éclat qui me lie à tes yeux.<br>
+                    Tu es la perle rare, l'étincelle et le don,<br>
+                    Le seul nom que mon cœur chante à l'unisson.</p>
+                    
+                    <p>Que cette année nouvelle soit un champ de lumière,<br>
+                    Où tes rêves les plus fous brisent chaque frontière.<br>
+                    Que chaque instant futur, tel un joyau de cristal,<br>
+                    Soit aussi pur et beau qu'un serment idéal.<br>
+                    Restons dans ce voyage, ce vertige infini,<br>
+                    Où la magie nous lie, pour le reste de nos vies.</p>
+                    
+                    <p class="signature">Avec tout mon amour,<br>Forever yours 💕</p>
+                </div>
+            </div>
+
+            <!-- Photo Gallery -->
+            <div id="photoGallery" class="photo-gallery" aria-label="Photos for Dania">
+                <div class="photo-item"><img src="assets/images/heart1.jpg" alt="Photo 1"></div>
+                <div class="photo-item"><img src="assets/images/heart2.jpg" alt="Photo 2"></div>
+                <div class="photo-item"><img src="assets/images/heart3.jpg" alt="Photo 3"></div>
+                <div class="photo-item"><img src="assets/images/heart4.jpg" alt="Photo 4"></div>
+                <div class="photo-item"><img src="assets/images/heart5.jpg" alt="Photo 5"></div>
+                <div class="photo-item"><img src="assets/images/heart6.jpg" alt="Photo 6"></div>
+                <div class="photo-item"><img src="assets/images/heart7.jpg" alt="Photo 7"></div>
+                <div class="photo-item"><img src="assets/images/heart8.jpg" alt="Photo 8"></div>
+                <div class="photo-item"><img src="assets/images/heart9.jpg" alt="Photo 9"></div>
+            </div>
+
+
+
+            <button id="restartBtn" class="restart-button">
+                <span class="button-text">Experience Again</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Lightbox Overlay for gallery -->
+    <div id="lightboxOverlay" class="lightbox-overlay" aria-hidden="true">
+        <img id="lightboxImage" src="" alt="Enlarged photo">
+    </div>
+
+    <!-- Ambient Sound Manager -->
+    <div class="audio-manager">
+        <audio id="introMusic" preload="auto" loop>
+            <source src="assets/music/intro.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="gameMusic" preload="auto" loop>
+            <source src="assets/music/ambient.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="finalMusic" preload="auto" loop>
+            <source src="assets/music/final.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="heartCollect" preload="auto">
+            <source src="assets/sounds/collect.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="surprise" preload="auto">
+            <source src="assets/sounds/surprise.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Settings Panel (Optional) -->
+    <div class="settings-panel">
+        <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+        <div id="settingsMenu" class="settings-menu hidden">
+            <div class="settings-item">
+                <label>🔊 Music Volume</label>
+                <input type="range" id="musicVolume" min="0" max="100" value="70">
+            </div>
+            <div class="settings-item">
+                <label>🔔 SFX Volume</label>
+                <input type="range" id="sfxVolume" min="0" max="100" value="100">
+            </div>
+            <div class="settings-item checkbox">
+                <label>
+                    <input type="checkbox" id="particlesToggle" checked>
+                    Enable Particles
+                </label>
+            </div>
+            <div class="settings-item checkbox">
+                <label>
+                    <input type="checkbox" id="vibrationToggle" checked>
+                    Enable Vibration (Mobile)
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audioManager.js"></script>
+    <script src="js/particleSystem.js"></script>
+    <script src="js/gameEngine.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (function(){
+            const overlay = document.getElementById('lightboxOverlay');
+            const overlayImg = document.getElementById('lightboxImage');
+            const images = document.querySelectorAll('.photo-item img');
+
+            images.forEach(img => {
+                img.addEventListener('click', () => {
+                    overlayImg.src = img.src;
+                    overlayImg.alt = img.alt || 'Photo';
+                    overlay.style.display = 'flex';
+                    overlay.setAttribute('aria-hidden', 'false');
+                });
+            });
+
+            overlay.addEventListener('click', () => {
+                overlay.style.display = 'none';
+                overlay.setAttribute('aria-hidden', 'true');
+                overlayImg.src = '';
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!-- ============================================
+     QUICK CUSTOMIZATION TEMPLATE
+     Edit this file to customize your entire experience
+     No coding knowledge needed!
+     ============================================ -->
+
+<!-- 
+    HOW TO USE THIS FILE:
+    
+    1. Open this file in a text editor (Notepad, VS Code, etc.)
+    2. Fill in your custom information in the sections below
+    3. Copy/paste the values into the appropriate files
+    4. See README.md for detailed instructions
+-->
+
+<!-- ============================================
+     HEART MESSAGES (Customize these 9 messages)
+     Copy each one into js/gameEngine.js
+     ============================================ -->
+
+HEART 1 - First Moment:
+Title: 🌙 [Your Custom Title]
+Message: [Your personal message about when you first met]
+
+Example:
+Title: 🌙 When I Saw You
+Message: I'll never forget that moment. You walked in and everything changed. My heart knew before my mind did.
+
+---
+
+HEART 2 - Your Smile:
+Title: 💫 [Your Custom Title]
+Message: [Message about her smile/laugh]
+
+Example:
+Title: 💫 Your Smile
+Message: Your smile is my favorite thing in the world. It lights up my darkest days and makes everything feel possible.
+
+---
+
+HEART 3 - Hidden Memory:
+Title: 🎵 [Your Custom Title]
+Message: [Hidden memory message]
+
+Example:
+Title: 🎵 Our Song
+Message: Every time I hear it, I'm back in that moment with you. Forever our song.
+
+---
+
+HEART 4 - Gentle Touch:
+Title: 🌸 [Your Custom Title]
+Message: [Message about touch/physical connection]
+
+Example:
+Title: 🌸 When You Hold My Hand
+Message: When your hand fits perfectly in mine, the whole world disappears. It's just us.
+
+---
+
+HEART 5 - Special Moment:
+Title: ✨ [Your Custom Title]
+Message: [Important memory]
+
+Example:
+Title: ✨ That Night Under the Stars
+Message: I want to have a thousand more nights like that with you. You are my greatest treasure.
+
+---
+
+HEART 6 - Hidden Memory 2:
+Title: 🌊 [Your Custom Title]
+Message: [Hidden memory message]
+
+Example:
+Title: 🌊 Endless Like the Ocean
+Message: My love for you is as endless as the ocean. It grows deeper every single day.
+
+---
+
+HEART 7 - Your Voice/Laugh:
+Title: 🌹 [Your Custom Title]
+Message: [Message about her unique qualities]
+
+Example:
+Title: 🌹 Promise
+Message: I promise to love you, cherish you, and protect your heart like it's my own. Forever.
+
+---
+
+HEART 8 - Deep Connection:
+Title: 🎆 [Your Custom Title]
+Message: [Message about why you love her]
+
+Example:
+Title: 🎆 Why I Love You
+Message: It's not just one thing. It's the way you laugh, your kindness, your strength. You are perfection.
+
+---
+
+HEART 9 - Forever:
+Title: 💎 [Your Custom Title]
+Message: [Most romantic message]
+
+Example:
+Title: 💎 Forever
+Message: With you, forever is not enough. You are my eternity, my home, my everything.
+
+---
+
+<!-- ============================================
+     FINAL BIRTHDAY MESSAGE
+     Replace the message in index.html
+     ============================================ -->
+
+PARAGRAPHS TO ADD (Replace in index.html):
+
+P1 - Emotional opening:
+[Write your thoughts about her and what she means to you]
+
+Example:
+Every moment with you feels like a dream I don't want to wake up from. You've brought color to my monochrome world, light to my darkness, and endless joy to my heart.
+
+---
+
+P2 - Appreciation:
+[Thank her for specific things she does]
+
+Example:
+Thank you for being the kindest, strongest, most beautiful person I know. Thank you for choosing me, loving me, and being patient with me. You make me want to be better every single day.
+
+---
+
+P3 - The future:
+[What you see together]
+
+Example:
+I see a future full of adventures, laughter, and moments just like this. A future where every day is a blessing because you're in it. A future that's ours.
+
+---
+
+P4 - Closing:
+[Final romantic sentiment]
+
+Example:
+Happy birthday to the love of my life. May this year bring you all the happiness you give to others. May your dreams come true. And may you always know how deeply and completely you are loved.
+
+---
+
+<!-- ============================================
+     COLOR CUSTOMIZATION
+     Replace colors in css/styles.css at line 10-30
+     ============================================ -->
+
+PRIMARY COLOR (Main hearts, accents):
+Default: #ff6b9d (Pink)
+Try: #ff006e (Hot Pink), #f535aa (Magenta), #9d4edd (Purple)
+
+SECONDARY COLOR (Backgrounds, transitions):
+Default: #c06c84 (Purple-Pink)
+Try: #6a4c93 (Deep Purple), #f72585 (Hot Magenta)
+
+ACCENT COLOR (Details, text highlights):
+Default: #6a577d (Deep Purple)
+Try: #3a86ff (Blue), #fb5607 (Orange)
+
+GOLD COLOR (Sparkles, special effects):
+Default: #ffd700 (Gold)
+Try: #ffb700 (Warm Gold), #ffd60a (Bright Yellow)
+
+---
+
+<!-- ============================================
+     INTRO TEXT CUSTOMIZATION
+     Edit in index.html at line 42-44
+     ============================================ -->
+
+LINE 1 (Opening hook):
+Default: "Some stories are written in the stars..."
+Try: "Some loves are written in the stars...", "This is our story..."
+
+LINE 2 (Secondary opening):
+Default: "Ours began in a way I never expected..."
+Try: "And I knew from that moment...", "You changed everything..."
+
+---
+
+<!-- ============================================
+     BUTTON TEXT CUSTOMIZATION
+     Edit in index.html
+     ============================================ -->
+
+START BUTTON:
+Default: "Start the Journey"
+Try: "Begin Our Story", "Step Into Magic", "Let's Go", "Enter the Dream"
+
+RESTART BUTTON:
+Default: "Experience Again"
+Try: "Relive It", "Experience Again", "Start Over"
+
+---
+
+<!-- ============================================
+     BACKGROUND MUSIC
+     ============================================ -->
+
+By default the game expects three separate tracks (`intro.mp3`, `ambient.mp3`, `final.mp3`) placed in `assets/music/`.
+
+The player logic no longer stops or fades out music when moving between the loading page, intro, game, or final screen – if the same file is used for all phases the song will play continuously without any break.
+
+If you'd rather drop one file to play for the *entire* experience, simply give it any of these names and the code will automatically use it for all stages (intro, game, final) without interruption:
+
+- `universal.mp3`
+- `background.mp3`
+- `bg.mp3`
+- `main.mp3`
+- `music.mp3`
+
+You can also keep the three default filenames and copy the same song into each if you prefer.
+
+Just place your single track in the folder above and reload the page – no additional editing required.
+
+> **Tip:** the game is now designed so that music loops indefinitely and will never stop when dialogue or surprise messages appear; it also never fades between screens. You can still pause audio using the volume slider or settings panel.
+
+---
+
+
+---
+
+<!-- ============================================
+     MUSIC SELECTION GUIDE
+     Add to assets/music/
+     ============================================ -->
+
+INTRO MUSIC:
+Mood: Dramatic, emotional, cinematic
+Duration: 3-6 minutes
+Suggested: "Piano Memories", "Cinematic Dreams", "Emotional Journey"
+
+GAME MUSIC:
+Mood: Peaceful, magical, immersive
+Duration: 5-8 minutes
+Suggested: "Dream Walk", "Magical World", "Ambient Wonder"
+
+FINAL MUSIC:
+Mood: Triumphant, romantic, magical
+Duration: 3-5 minutes
+Suggested: "Love's Triumph", "Forever Destiny", "Eternal Moment"
+
+Search these on:
+- YouTube Audio Library (free)
+- Pixabay Music (free)
+- Epidemic Sound (paid, best quality)
+- Artlist (paid)
+
+---
+
+<!-- ============================================
+     RECORDING YOUR VIDEO MESSAGE
+     ============================================ -->
+
+TIPS FOR RECORDING:
+1. Record in a quiet room with good lighting
+2. Position camera at eye level
+3. Speak from the heart, not from a script
+4. Natural is better than perfect
+5. Keep it 1-3 minutes max
+6. Wear something nice, not distracting
+
+WHAT TO SAY:
+- Why she's special to you
+- A favorite memory
+- Your hopes for your future together
+- Happy birthday and I love you
+
+SOFTWARE:
+- iPhone/Android: Built-in camera app
+- Windows: Photos app or OBS (free)
+- Mac: QuickTime Player or OBS
+
+CONVERSION (if needed):
+Get ffmpeg free at ffmpeg.org, then run:
+ffmpeg -i your-video.mov -c:v libx264 -c:a aac final-message.mp4
+
+---
+
+<!-- ============================================
+     BEFORE YOU SHOW IT
+     FINAL CHECKLIST
+     ============================================ -->
+
+✅ All 9 heart messages customized
+✅ Music files added (intro, game, final)
+✅ SFX added (collect, surprise)
+✅ Personal video recorded and added
+✅ Final birthday message written
+✅ All photos placed in assets/images/
+✅ Colors customized (optional)
+✅ Tested on the target device
+✅ Keyboard controls work (Arrow keys)
+✅ All sounds have good volume levels
+✅ Tested in fullscreen mode
+✅ Settings panel toggles work
+✅ Loaded successfully in browser
+✅ No error messages in console (F12)
+
+---
+
+Ready to blow her mind? You've got this! 💕✨
